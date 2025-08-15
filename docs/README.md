@@ -181,3 +181,9 @@ If you're putting TinyErode into a plugin that is dynamically loaded, ensure tha
 that threads are not still busy-waiting before releasing the plugin. This has to do
 with the way OpenMP sometimes waits for new work in the global thread pool (see OpenMP wait policies).
 An easy way to fix this is to set the wait policy to passive instead of active.
+
+The callbacks are called concurrently from several threads, each thread working
+on its own block of rows. The height and water functions may be called more
+than once for the same location within one step. For the best and most
+consistent performance, pin the OpenMP threads to cores, for example with
+`OMP_PROC_BIND=spread OMP_PLACES=cores`.
